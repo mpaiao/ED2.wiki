@@ -94,14 +94,18 @@ Because they were large tables, each section has been moved to it's own page:
 |6
 |Sandy clay loam
 |11
-|clay
+|Clay
+|16
+|Clayey sand
 |-
 |2
 |Loamy sand
 |7
 |Silty clay loam
 |12
-|peat
+|Peat
+|17
+|Clayey silt
 |-
 |3
 |Sandy loam
@@ -114,11 +118,15 @@ Because they were large tables, each section has been moved to it's own page:
 |Silt loam
 |9
 |Sandy clay
+|14
+|Silt
 |-
 |5
-|loam
+|Loam
 |10
 |Silty clay
+|15
+|Heavy clay
 |}
 
 Soil physical parameters are then assigned based on a table.  The format of the file is with longitude as the outer loop, latitude the middle loop, and soil depth the inner loop.  The code assumes 11 soil layers with pre-defined depths (centers = 0.025,0.075,0.15,0.25,0.35,0.5,0.7,0.9,1.25,1.75,2.25m) and that the lat/lon grid is 600x600 cells (i.e. the soils are actually stored on a 30 x 30 second grid).  Currently the modal soil type (i.e. The type with the highest frequency) is assigned to the whole polygon, however the soil types for individual types can be specified in the site file, as described in Initial Conditions.
