@@ -111,7 +111,7 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 **Schwalm CR, Williams CA, Schaefer K, Anderson R, Arain MA, Baker I, Barr A, Black TA, Chen G, Chen JM, _et al._ 2010.** A model-data intercomparison of CO<sub>2</sub> exchange across North America: Results from the North American Carbon Program site synthesis. _J. Geophys. Res.-Biogeosci._ **115**:G00H05. doi:[10.1029/2009JG001229](https://dx.doi.org/10.1073/10.1029/2009JG001229).
 
 ## 2009
-**Medvigy DM, Wofsy SC, Munger JW, Hollinger DY, Moorcroft PR. 2009.** Mechanistic scaling of ecosystem function and dynamics in space and time: Ecosystem demography model version 2. _Journal of Geophysical Research-Biogeosciences_ **114**:G01002. doi:[10.1029/2008JG000812](https://dx.doi.org/10.1029/2008JG000812).
+**Medvigy DM, Wofsy SC, Munger JW, Hollinger DY, Moorcroft PR. 2009.** Mechanistic scaling of ecosystem function and dynamics in space and time: Ecosystem demography model version 2. _J. Geophys. Res.-Biogeosci._ **114**:G01002. doi:[10.1029/2008JG000812](https://dx.doi.org/10.1029/2008JG000812).
 
 ## 2008
 
