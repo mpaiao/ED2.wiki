@@ -1,7 +1,7 @@
+**Note**: the following is an incomplete list of publications that use the Ecosystem Demography model.
 
 See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078631/ecosystem-demography-model/)
 
-**Note**: the following is an incomplete list of publications that use the Ecosystem Demography model.
 
 ***
 
