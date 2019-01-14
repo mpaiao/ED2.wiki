@@ -138,7 +138,7 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 **Hurtt GC, Pacala SW, Moorcroft PR, Caspersen J, Shevliakova E, Houghton RA, Moore B. 2002.** Projecting the future of the U.S. carbon sink. _Proc. Natl. Acad. Sci. U. S. A._ **99**:1389–1394. doi:[10.1073/pnas.012249999](https://dx.doi.org/10.1073/pnas.012249999).
 
 ## 2001
-**Moorcroft PR, Hurtt GC, Pacala SW. 2001.** A method for scaling vegetation dynamics: The Ecosystem Demography model (ED). _Ecological Monographs_ **71**(4):557–586. doi:[10.1890/0012-9615(2001)071[0557:AMFSVD]2.0.CO;2](https://dx.doi.org/10.1890/0012-9615(2001)071[0557:AMFSVD]2.0.CO;2). 
+**Moorcroft PR, Hurtt GC, Pacala SW. 2001.** A method for scaling vegetation dynamics: The Ecosystem Demography model (ED). _Ecol. Monogr._ **71**(4):557–586. doi:[10.1890/0012-9615(2001)071[0557:AMFSVD]2.0.CO;2](https://dx.doi.org/10.1890/0012-9615(2001)071[0557:AMFSVD]2.0.CO;2). 
 
 ## 1998
 
