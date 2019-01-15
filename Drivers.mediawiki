@@ -35,17 +35,12 @@ The organization of the meteorological data header file
 {<list of variable flags>                                             }
 </pre>
 
-nlon - Number of longitude grid cells
-
-nlat - Number of latitude grid cells
-
-dx - Size of longitude grid cell (degrees)
-
-dy - Size of latitude grid cell (degrees)
-
-xmin - Minimum longitude 
-
-ymin - Minimum latitude
+*nlon - Number of longitude grid cells
+*nlat - Number of latitude grid cells
+*dx - Size of longitude grid cell (degrees)
+*dy - Size of latitude grid cell (degrees)
+*xmin - Minimum longitude 
+*ymin - Minimum latitude
 
 
 '''VARIABLE FLAGS'''
@@ -57,21 +52,22 @@ ymin - Minimum latitude
         (5) specify a space-independent variable with time interpolation (most likely CO<sub>2</sub>)
 
 '''VARIABLE NAMES FOLLOW NCEP NAMING CONVENTIONS:'''
- nbdsf:  near IR beam downward solar radiation [W/m2]
- nddsf:  near IR diffuse downward solar radiation [W/m2]
- vbdsf:  visible beam downward solar radiation [W/m2]
- vddsf:  visible diffuse downward solar radiation [W/m2]
- prate:  precipitation rate [kg_H2O/m2/s]
- dlwrf:  downward long wave radiation [W/m2]
- pres: pressure [Pa]
- hgt: geopotential height [m]
- ugrd: zonal wind [m/s]
- vgrd: meridional wind [m/s]
- sh: specific humidity [kg_H2O/kg_air]
- tmp: temperature [K]
- co2: surface co2 concentration [ppm]
- lat: grid of latitude coordinates, if this variable is present line 3 is ignored
- lon: grid of longitude coordinates, if this variable is present line 3 is ignored
+
+*nbdsf:  near IR beam downward solar radiation (W m<sup>-2</sup>)
+*nddsf:  near IR diffuse downward solar radiation (W m<sup>-2</sup>)
+*vbdsf:  visible beam downward solar radiation (W m<sup>-2</sup>)
+*vddsf:  visible diffuse downward solar radiation (W m<sup>-2</sup>)
+*prate:  precipitation rate (kg<sub>H<sub>2</sub>O</sub> m<sup>-2</sup> s<sup>-1</sup>)
+*dlwrf:  downward long wave radiation (W m<sup>-2</sup>)
+*pres: atmospheric pressure (Pa)
+*hgt: geopotential height (m)
+*ugrd: zonal wind (m s<sup>-1</sup>)
+*vgrd: meridional wind (m s<sup>-1</sup>)
+*sh: specific humidity (kg<sub>H<sub>2</sub>O</sub> kg<sub>Air</sub><sup>-1</sup>)
+*tmp: air temperature (K)
+*co2: surface co2 concentration (&mu;mol<sub>CO<sub>2</sub></sub> mol<sub>Air</sub><sup>-1</sup>)
+*lat: grid of latitude coordinates, if this variable is present line 3 is ignored
+*lon: grid of longitude coordinates, if this variable is present line 3 is ignored
 
 see Meterorological Variables below for further information on each variable
 
@@ -155,15 +151,17 @@ lat_resolution	lon_resolution	ll_lat	ll_lon
 
 Same header as *.dat, two columns of direct and diffuse incident radiation (W/m2), loop is same as *.dat?
 
-NCEP REANALYSIS
+=== REANALYSES ===
 
-NCEP reanalysis can be converted to ED format. Check the [[RAPP]] page for further information.
+Below is a list of reanalysis and gridded data sets for which we have R preprocessors (check with @mpaiao for scripts) :
+* [[ERA-Interim|https://dx.doi.org/10.1002/qj.828]]
+* [[Princeton Global Meteorological Forcing|https://dx.doi.org/10.1175/JCLI3790.1]] 
+* [[MERRA-2|https://dx.doi.org/10.1175/JCLI-D-16-0758.1]]
+* [[WFDEI|https://dx.doi.org/10.1002/2014WR015638]]
 
-ECMWF
+Also, the ED-2 distribution comes with [[RAPP]], which pre-processes and converts NCEP reanalyses to ED-2 format; however we no longer update or maintain this feature.
 
-Check with David for code
-
-Eddy Flux Tower
+=== Eddy Flux Tower ===
 
 David has code for Harvard Forest ESM tower and Howland Forest tower.  Harvard code is located on malthus  scratch/dmm2/hf-data/tower.  Fills in missing data using the ECMWF.
 Mike has code for Bartlett, Harvard Forest Hemlock, Harvard Forest met station, and Duke Forest Hardwood tower (new sites added continually).  Fills in missing from NCEP reanalysis OR from specified directory of ED input met files (e.g. A local met station already converted into this format).  Code is in /home/mcd/inputs/fluxnet as flux2lsm
