@@ -54,6 +54,7 @@ ymin - Minimum latitude
         (2) read gridded data - constant in time, not changing (if this is lat/lon, will overwrite line 3 information)
         (3) read one value representing the whole grid - no time interpolation
         (4) specify a constant for all polygons, constant in time (most likely reference height)
+        (5) specify a space-independent variable with time interpolation (most likely CO<sub>2</sub>)
 
 '''VARIABLE NAMES FOLLOW NCEP NAMING CONVENTIONS:'''
  nbdsf:  near IR beam downward solar radiation [W/m2]
@@ -111,7 +112,7 @@ The following is a description of the old ASCII met files, but most of the same 
 |V velocity
 |-
 |theta
-|Degrees K
+|K
 |Potential temperature
 |-
 |rv
