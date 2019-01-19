@@ -1,8 +1,8 @@
-=ED code structure=
+=ED2 code structure=
 
-The ED code is mostly written in Fortran 95, with very few file handling utilities that are written in C language. New contributions to the code should be all written in standard Fortran 95, because ED has a unique data structure which is not easily ported to different languages. Also, make sure to check the [good coding practices section (see below) before contributing.
+The ED2 code is mostly written in Fortran 95, with very few file handling utilities that are written in C language. New contributions to the code should be all written in standard Fortran 95, because ED has a unique data structure which is not easily ported to different languages. Also, make sure to check the [good coding practices section (see below) before contributing.
 
-The main ED directory (.../EDBRAMS/ED) is divided in the following subfolders:
+The main ED2 directory (.../EDBRAMS/ED) is divided in the following subfolders:
 * <b>src</b>: The source code directory;
 * <b>build</b>: The compilation instructions;
 * <b>run</b>: The directory containing a sample ED2IN namelist.
@@ -19,7 +19,7 @@ The source code directory, in turn, is divided in several sub-folders:
 * <b> memory </b>: Contains all modules with the model global variables, and some functions that allocate and deallocate the global variables;
 * <b> mpi </b>: Contains all the message-passing interface procedures needed for a parallel run.
 * <b> utils </b>: Contains subroutines that don't really fit into any of the previous directories.
-* <b> preproc </b>: Not part of the main code, it contains some basic tools needed to convert ASCII datasets into HDF5. Check the [[Drivers]] section for additional information on how to prepare meteorological drivers for ED-2.
+* <b> preproc </b>: Not part of the main code, it contains some basic tools needed to convert ASCII datasets into HDF5. Check the [[Drivers]] section for additional information on how to prepare meteorological drivers for ED2.
 
 ==The <i> build </i> directory==
 
@@ -29,7 +29,7 @@ The build directory has the following sub-folders and the <b><i>install.sh</i></
 ** <b> objects.mk </b>: This file contains the list of all objects to be compiled. This shouldn't be changed unless you are developing the code and added a new fortran file;
 ** <b> rules.mk </b>: This file contains the instructions on how to compile each object. Unless you are adding code that is in a new file, this should not be changed.
 ** <b> Makefile </b>: This is the main instruction file, which will handle the compilation. Normally this file shouldn't be changed. 
-** <b> include.mk.[PLATFORM] </b>: These are system (platform)-dependent files, which set the compiler, the compilation options, and the library paths for MPI and HDF5.  You will likely need to edit one of them, or create a new file specific for the computer/cluster where you are going to run ED-2.
+** <b> include.mk.[PLATFORM] </b>: These are system (platform)-dependent files, which set the compiler, the compilation options, and the library paths for MPI and HDF5.  You will likely need to edit one of them, or create a new file specific for the computer/cluster where you are going to run ED2.
 * <b><i>shell</i></b>.  This directory has a few shell and perl scripts used during the compilation. You do not need to run any of the scripts by themselves, they will be called by <b><i>install.sh</i></b>.
 **<b> generate_deps.sh </b>: This shell calls sfmakedepend.pl and creates the list of dependencies to set the order in which the fortran files must be compiled.  Normally this file should not be changed.
 **<b> sfmakedepend.pl </b>: The perl script that actually creates the dependency list.  Normally this file should not be changed.
