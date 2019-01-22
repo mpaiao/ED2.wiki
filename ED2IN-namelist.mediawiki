@@ -48,10 +48,10 @@ The table below summarises the settings options for ED-2.2 simulations.  For man
 |The time of day at which integration ceases.  It is in UTC, and has the form hhmm.  It is an integer.
 |-
 |NL%DTLSM 
-|Basic time step [seconds] for photosynthesis, and maximum step for thermodynamics.  Recommended values range from 240 to 900 seconds when using the 4th order Runge Kutta integrator ((NL%INTEGRATION_SCHEME=1).  We discourage using the forward Euler scheme (NL%INTEGRATION_SCHEME=0), but in case you really want to use it, set the time step to 60 seconds or shorter.
+|Basic time step [seconds] for photosynthesis, and maximum step for thermodynamics.  Recommended values range from 240 to 900 seconds when using the 4th order Runge Kutta integrator (NL%INTEGRATION_SCHEME=1).  We discourage using the forward Euler scheme (NL%INTEGRATION_SCHEME=0), but in case you really want to use it, set the time step to 60 seconds or shorter.
 |-
 |NL%RADFRQ
-|Radiative transfer time step [seconds].  Recommended values are 120-900.  It is a real. This value cannot be less than dtlsm and it should ideally be either the same or an integer multiple of NL%DTLSM.  Lower values are known to reduce the chances of numerical instability.
+|Time step for the canopy radiative transfer model [seconds].  This value must be an integer multiple of NL%DTLSM, and we recommend it to be exactly the same as NL%DTSLM.
 |-
 |NL%MONTH_YRSTEP
 |Month in which the annual time step (patch dynamics) should occur.
