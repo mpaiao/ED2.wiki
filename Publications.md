@@ -35,7 +35,7 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Rogers A, Medlyn BE, Dukes JS, Bonan G, von Caemmerer S, Dietze MC, Kattge J, Leakey ADB, Mercado LM,  Niinemets U, _et al._ 2017.** A roadmap for improving the representation of photosynthesis in earth system models. _New Phytol._ **213**: 22–42. doi:[10.1111/nph.14283](https://dx.doi.org/10.1111/nph.14283).
 
-**Rollinson CR, Liu Y, Raiho A, Moore DJP, McLachlan J, Bishop DA, Dye A, Matthes JH, Hessl A, Hickler T et al. 2017.** Emergent climate and CO<sub>2</sub> sensitivities of net primary productivity in ecosystem models do not agree with empirical data in temperate forests of eastern North America. _Glob. Change Biol._ **23**: 2755–2767. doi:[10.1111/gcb.13626](https://dx.doi.org/10.1111/gcb.13626).
+**Rollinson CR, Liu Y, Raiho A, Moore DJP, McLachlan J, Bishop DA, Dye A, Matthes JH, Hessl A, Hickler T _et al._ 2017.** Emergent climate and CO<sub>2</sub> sensitivities of net primary productivity in ecosystem models do not agree with empirical data in temperate forests of eastern North America. _Glob. Change Biol._ **23**: 2755–2767. doi:[10.1111/gcb.13626](https://dx.doi.org/10.1111/gcb.13626).
 
 ## 2016
 
@@ -67,15 +67,21 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Antonarakis AS, Munger JW, Moorcroft PR. 2014.** Imaging spectroscopy- and lidar-derived estimates of canopy composition and structure to improve predictions of forest carbon fluxes and ecosystem dynamics. _Geophys. Res. Lett._ **41**:2535–2542. doi:[10.1002/2013GL058373](https://dx.doi.org/10.1002/2013GL058373).
 
+**De Kauwe MG, Medlyn BE, Zaehle S, Walker AP, Dietze MC, Wang YP, Luo Y, Jain AK, El-Masri B, Hickler T _et al._ 2014.** Where does the carbon go? A model-data intercomparison of vegetation carbon allocation and turnover processes at two temperate forest free-air CO<sub>2</sub> enrichment sites. _New Phytol._ **203**: 883–899. doi:[10.1111/nph.12847](https://dx.doi.org/10.1111/nph.12847).
+
 **Dietze MC, Serbin SP, Davidson C, Desai AR, Feng X, Kelly R, Kooper R, LeBauer D, Mantooth J, McHenry K, Wang D. 2014.** A quantitative assessment of a terrestrial biosphere model’s data needs across North American biomes. _J. Geophys. Res.-Biogeosci._ **119**:286–300. doi:[10.1002/2013JG002392](https://dx.doi.org/10.1002/2013JG002392).
 
 **Longo M. 2014.** _Amazon forest response to changes in rainfall regime: results from an individual-based dynamic vegetation model_. PhD dissertation, Harvard University, Cambridge, MA. [Link to PDF](http://nrs.harvard.edu/urn-3:HUL.InstRepos:11744438).
 
 **Matheny AM, Bohrer G, Stoy PC, Baker I, Black A, Desai AR, Dietze M, Gough C, Ivanov V, Jassal P, _et al._ 2014.** Characterizing the diurnal patterns of errors in the prediction of evapotranspiration by several land-surface models: an nacp analysis. _J. Geophys. Res.- Biogeosci._ **119**:1458–1473. doi:[10.1002/2014JG002623](https://dx.doi.org/10.1002/2014JG002623).
 
+**Walker AP, Hanson PJ, De Kauwe MG, Medlyn BE, Zaehle S, Asao S, Dietze M, Hickler T, Huntingford C, Iversen CM _et al._ 2014.** Comprehensive ecosystem model-data synthesis using multiple data sets at two temperate forest free-air CO<sub>2</sub> enrichment experiments: Model performance at ambient CO<sub>2</sub> concentration. _J. Geophys. Res.-Biogeosci._ **119**: 937–964. doi:[10.1002/2013JG002553](https://dx.doi.org/10.1002/2013JG002553).
+
 **Zaehle S, Medlyn BE, De Kauwe MG, Walker AP, Dietze MC, Hickler T, Luo Y, Wang YP, El-Masri B, Thornton P, _et al._ 2014.** Evaluation of 11 terrestrial carbon–nitrogen cycle models against observations from two temperate free-air CO<sub>2</sub> enrichment studies. _New Phytol._ **202**:803–822. doi:[10.1111/nph.12697](https://dx.doi.org/10.1111/nph.12697).
 
 ## 2013
+
+**De Kauwe MG, Medlyn BE, Zaehle S, Walker AP, Dietze MC, Hickler T, Jain AK, Luo Y, Parton WJ, Prentice IC _et al._ 2013.** Forest water use and water use efficiency at elevated CO<sub>2</sub>: a model-data intercomparison at two contrasting temperate forest FACE sites. _Glob. Change Biol._ **19**: 1759–1779. doi:[10.1111/gcb.12164](https://dx.doi.org/10.1111/gcb.12164).
 
 **LeBauer DS, Wang D, Richter KT, Davidson CC, Dietze MC. 2013.** Facilitating feedbacks between field measurements and ecosystem models. _Ecol. Monogr._ **83**:133–154. doi:[10.1890/12-0137.1](https://dx.doi.org/10.1890/12-0137.1).
 
@@ -86,6 +92,8 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 **Wang D, LeBauer D , Dietze M. 2013.** Predicting yields of short-rotation hybrid poplar (Populus spp.) for the United States through model–data synthesis. _Ecol. Appl._ **23**: 944–958. doi:[10.1890/12-0854.1](https://dx.doi.org/10.1890/12-0854.1).
 
 ## 2012
+
+**Keenan T, Baker I, Barr A, Ciais P, Davis K, Dietze M, Dragoni D, Gough CM, Grant R, Hollinger D _et al._ 2012.** Terrestrial biosphere model performance for inter-annual variability of land- atmosphere CO<sub>2</sub> exchange. _Glob. Change Biol._ **18**: 1971–1987. doi:[10.1111/j.1365-2486.2012.02678.x](https://dx.doi.org/10.1111/j.1365-2486.2012.02678.x).
 
 **Kim Y, Knox RG, Longo M, Medvigy DM, Hutyra LR, Pyle EH, Wofsy SC, Bras RL, Moorcroft PR. 2012.** Seasonal carbon dynamics and water fluxes in an Amazon rainforest. _Glob. Change Biol._ **18**:1322–1334. doi:[10.1111/j.1365-2486.2011.02629.x](https://dx.doi.org/10.1111/j.1365-2486.2011.02629.x).
 
