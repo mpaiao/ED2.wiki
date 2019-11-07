@@ -37,6 +37,8 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Arias ME, Lee E, Farinosi F, Pereira FF, Moorcroft PR. 2018.** Decoupling the effects of deforestation and climate variability in the Tapaj&oacute;s river basin in the Brazilian Amazon. _Hydrol. Process._ **32**: 1648–1663. doi:[10.1002/hyp.11517](https://dx.doi.org/10.1002/hyp.11517).
 
+**Feng X, Uriarte M, Gonzalez G, Reed S, Thompson J, Zimmerman JK, Murphy L. 2018.** Improving predictions of tropical forest response to climate change through integration of field studies and ecosystem modeling. _Glob Change Biol._ **24**:e213-e232. doi:[10.1111/gcb.13863](https://dx.doi.org/10.1111/gcb.13863).
+
 **Fer I, Kelly R, Moorcroft PR, Richardson AD, Cowdery EM, Dietze MC. 2018.** Linking big models to big data: efficient ecosystem model calibration through Bayesian model emulation. _Biogeosciences_ **15**:5801–5830. doi:[10.5194/bg-15-5801-2018](https://dx.doi.org/10.5194/bg-15-5801-2018).
 
 **Fisher RA, Koven CD, Anderegg WRL, Christoffersen BO, Dietze MC, Farrior C, Holm JA, Hurtt G, Knox RG, Lawrence PJ, _et al._ 2018.** Vegetation demographics in earth system models: a review of progress and priorities. _Glob. Change Biol._ **24**:35–54. doi:[10.1111/gcb.13910](https://dx.doi.org/10.1111/gcb.13910).
