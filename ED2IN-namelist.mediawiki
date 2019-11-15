@@ -1,10 +1,17 @@
 The table below summarises the settings options for ED-2.2 simulations.  For many mechanisms, multiple algorithms have been implemented; in these cases, we highlight the status of each implementation:
-* <b>ED-2.2 default</b>.  These are the options described in the ED-2.2 technical note and that have been thoroughly tested. <b>When unsure, we recommend to use this option</b>.
+* <b>ED-2.2 default</b>.  These are the options described in the ED-2.2 technical note (Longo <i>et al.</i>, 2019) and that have been thoroughly tested. <b>When unsure, we recommend to use this option</b>.
+* <b>ED-2.2 alternative</b>. These are the options described either in the ED-2.2 or other publications (mostly     Xu <i>et al.</i>, 2016), and should be fully functional.  Depending on the application, this may be the most appropriate option.
 * <i>Legacy</i>. Older implementations that have been implemented in ED-1.0, ED-2.0, or ED-2.1.  These options are still fully functional and may be the most appropriate option depending on the question.
 * <i>Beta</i>.  Well developed alternative implementations to the ED-2.2 default.  These implementations are nearly complete, but they have not be thoroughly tested.  Feel free to try if you think it is useful, but bear in mind that they may still need some adjustments.
 * <i>Under development</i>. Alternative implementations to the ED-2.2 default, but not yet fully implemented.  Do not use these options unless you are willing to contribute to the development. 
 * <i>Deprecated</i>. Older implementations that have shown important limitations.  They are included for back-compatibility but we strongly discourage their use in most cases.
 * <i>Non-functional</i>. Older implementations that have been discontinued or methods not yet implemented.  Do not use these options.
+
+== References ==
+
+<b>Longo M, Knox RG, Medvigy DM, Levine NM, Dietze MC, Kim Y, Swann ALS, Zhang K, Rollinson CR, Bras RL, Wofsy SC, Moorcroft PR. 2019.</b> The biophysics, ecology, and biogeochemistry of functionally diverse, vertically and horizontally heterogeneous ecosystems: the Ecosystem Demography model, version 2.2 – part 1: Model description. <i>Geosci. Model Dev.</i> <b>12</b>: 4309–4346, doi:[https://dx.doi.org/10.5194/gmd-12-4309-2019 10.5194/gmd-12-4309-2019].
+
+<b>Xu X, Medvigy D, Powers JS, Becknell JM , Guan K. 2016.</b> Diversity in plant hydraulic traits explains seasonal and inter-annual variations of vegetation dynamics in seasonally dry tropical forests. <i>New Phytol.</i> <b>212</b>: 80–95, doi:[https://dx.doi.org/10.1111/nph.14009 10.1111/nph.14009].
 
 == ED2IN Namelist ==
 
