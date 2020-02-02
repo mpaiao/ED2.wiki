@@ -9,6 +9,9 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Paul-Limoges E, Wolf S, Schneider FD, Longo M, Moorcroft PR, Gharun M , Damm A. 2020.** Partitioning evapotranspiration with concurrent eddy covariance measurements in a mixed forest. _Agric. For. Meteorol._ **280**: 107786. doi:[10.1016/j.agrformet.2019.107786](https://dx.doi.org/10.1016/j.agrformet.2019.107786).
 
+**Shiklomanov AN, Cowdery EM, Bahn M, Byun C, Jansen S, Kramer K, Minden V, Niinemets Ü, Onoda Y, Soudzilovskaia NA et al. 2020.** Does the leaf economic spectrum hold within plant functional types? a Bayesian multivariate trait meta-analysis. _Ecol. Appl._, e02064. doi:[10.1002/eap.2064](https://dx.doi.org/10.1002/eap.2064), _advance online publication_.
+
+
 ## 2019
 
 **Berzaghi F, Longo M, Ciais P, Blake S, Bretagnolle F, Vieira S, Scaranello M, Scarascia- Mugnozza G , Doughty CE. 2019.** Carbon stocks in central African forests enhanced by elephant disturbance. _Nature Geosci._ **12**: 725–729. doi:[10.1038/s41561-019-0395-6](https://dx.doi.org/10.1038/s41561-019-0395-6).
@@ -21,6 +24,8 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Jiang Y, Kim JB, Trugman AT, Kim Y , Still CJ. 2019.** Linking tree physiological constraints with predictions of carbon and water fluxes at an old-growth coniferous forest. _Ecosphere_ **10**: e02692. doi:[10.1002/ecs2.2692](https://dx.doi.org/10.1002/ecs2.2692).
 
+**Levy-Varon JH, Batterman SA, Medvigy D, Xu X, Hall JS, van Breugel M , Hedin LO. 2019.** Tropical carbon sink accelerated by symbiotic dinitrogen fixation. _Nat. Commun._ **10**: 5637. doi:[10.1038/s41467-019-13656-7](10.1038/s41467-019-13656-7).
+
 **Longo M, Knox RG, Medvigy DM, Levine NM, Dietze MC, Kim Y, Swann ALS, Zhang K, Rollinson CR, Bras RL _et al._ 2019.** The biophysics, ecology, and biogeochemistry of functionally diverse, vertically and horizontally heterogeneous ecosystems: the Ecosystem Demography model, version 2.2 – part 1: Model description. _Geosci. Model Dev_ **12**, 4309–4346. doi:[10.5194/gmd-12-4309-2019](https://dx.doi.org/10.5194/gmd-12-4309-2019).
 
 **Longo M, Knox RG, Levine NM, Swann ALS, Medvigy DM, Dietze MC, Kim Y, Zhang K, Bonal D, Burban B _et al._ 2019.** The biophysics, ecology, and biogeochemistry of functionally diverse, vertically and horizontally heterogeneous ecosystems: the Ecosystem Demography model, version 2.2 – part 2: Model evaluation for tropical South America. _Geosci. Model Dev._ **12**: 4347--4374. doi:[10.5194/gmd-12-4347-2019](https://dx.doi.org/10.5194/gmd-12-4347-2019).
@@ -30,7 +35,7 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Pandit K, Dashti H, Glenn NF, Flores AN, Maguire KC, Shinneman DJ, Flerchinger GN, Fellows AW. 2019.** Developing and optimizing shrub parameters representing sagebrush (_Artemisia_ spp.) ecosystems in the northern Great Basin using the Ecosystem Demography (EDv2.2) model. _Geosci. Model Dev._ **12**: 4585–4601. doi:[10.5194/gmd-12-4585-2019](https://dx.doi.org/10.5194/gmd-12-4585-2019).
 
-**Trugman AT, Anderegg LDL, Sperry JS, Wang Y, Venturas M , Anderegg WRL. 2019.** Leveraging plant hydraulics to yield predictive and dynamic plant leaf allocation in vegetation models with climate change. _Glob. Change Biol._, doi:[10.1111/gcb.14814](https://dx.doi.org/10.1111/gcb.14814). _In press_.
+**Trugman AT, Anderegg LDL, Sperry JS, Wang Y, Venturas M , Anderegg WRL. 2019.** Leveraging plant hydraulics to yield predictive and dynamic plant leaf allocation in vegetation models with climate change. _Glob. Change Biol._ **25**: 4008–4021. doi:[10.1111/gcb.14814](https://dx.doi.org/10.1111/gcb.14814).
 
 
 ## 2018
