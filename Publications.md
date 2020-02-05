@@ -9,7 +9,7 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Paul-Limoges E, Wolf S, Schneider FD, Longo M, Moorcroft PR, Gharun M , Damm A. 2020.** Partitioning evapotranspiration with concurrent eddy covariance measurements in a mixed forest. _Agric. For. Meteorol._ **280**: 107786. doi:[10.1016/j.agrformet.2019.107786](https://dx.doi.org/10.1016/j.agrformet.2019.107786).
 
-**Shiklomanov AN, Cowdery EM, Bahn M, Byun C, Jansen S, Kramer K, Minden V, Niinemets Ü, Onoda Y, Soudzilovskaia NA et al. 2020.** Does the leaf economic spectrum hold within plant functional types? a Bayesian multivariate trait meta-analysis. _Ecol. Appl._, e02064. doi:[10.1002/eap.2064](https://dx.doi.org/10.1002/eap.2064), _advance online publication_.
+**Shiklomanov AN, Cowdery EM, Bahn M, Byun C, Jansen S, Kramer K, Minden V, Niinemets Ü, Onoda Y, Soudzilovskaia NA et al. 2020.** Does the leaf economic spectrum hold within plant functional types? A Bayesian multivariate trait meta-analysis. _Ecol. Appl._, e02064. doi:[10.1002/eap.2064](https://dx.doi.org/10.1002/eap.2064), _advance online publication_.
 
 
 ## 2019
