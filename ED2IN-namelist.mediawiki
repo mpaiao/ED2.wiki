@@ -152,13 +152,19 @@ The table below summarises the settings options for ED-2.2 simulations.  For man
 |Flag specifying whether history restart files are to be generated.  0 - no file; 1 - save ascii (deprecated); 2 - save RAMS-vfm file (deprecated); 3 - save HDF5.
 |-
 |NL%IADD_SITE_MEANS
-| Flag for whether to add site-level averages to the output. 0 - no; 1 - yes. Adding any of IADD_SITE_MEANS, IADD_PATCH_MEANS, or IADD_COHORT_MEANS will increase your information but also make output files (potentially unmanageably) larger.
+| Flag for whether to add site-level averages (and mean sum of squares) should be written to the output files.  These averages are useful for more detailed analysis, but they also make output files larger.  This flag can be set to include site averages in some of the ED-2.2 output, using the following options (which are additive):
+* 0 - No detailed output
+* 1 - Include the averages in the monthly means and monthly mean diurnal cycle files (see IMOUTPUT and IQOUTPUT).
+* 2 - Include the averages in the daily average files (see IDOUTPUT).
+* 4 - Include the averages in the sub-daily average files (see IFOUTPUT).
+
+For example, in case you don't want any site averages in the output files, set IADD_SITE_MEANS to zero.  In case you want to generate include cohort means to both daily and monthly outputs, but not the sub-daily means, set IADD_SITE_MEANS to 3 (1 + 2).  Any combination of the above options is acceptable (i.e., any number from 0 to 7).  IADD_PATCH_MEANS and IADD_COHORT_MEANS use the same system.
 |-
 |NL%IADD_PATCH_MEANS
-| Flag for whether to add patch-level averages to the output. 0 - no; 1 - yes.
+| Flag for whether to add patch-level averages (and mean sum of squares) should be written to the output files.  These averages are useful for more detailed analysis, but they also make output files larger.  This flag can be set to include patch averages in some of the ED-2.2 output, using the same system described in IADD_SITE_MEANS.
 |-
 |NL%IADD_COHORT_MEANS
-| Flag for whether to add cohort-level averages to the output. 0 - no; 1 - yes.
+| Flag for whether to add patch-level averages (and mean sum of squares) should be written to the output files.  These averages are useful for more detailed analysis, but they also make output files larger.  This flag can be set to include cohort averages in some of the ED-2.2 output, using the same system described in IADD_SITE_MEANS.
 |-
 |NL%ATTACH_METADATA
 |Flag for attaching metadata to HDF datasets attaching metadata will aid new users in quickly identifying dataset descriptions but will compromise I/O performance significantly. 0 = no metadata, 1 = yes metadata
