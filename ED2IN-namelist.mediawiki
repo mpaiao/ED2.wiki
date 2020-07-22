@@ -134,19 +134,25 @@ The table below summarises the settings options for ED-2.2 simulations.  For man
 * 3 - Similar to 1, but the rounding is done differently. This works well but option 1 may be more efficient, so it is preferable to use option 0 instead.
 |-
 |NL%IFOUTPUT
-|This variable, together with IDOUTPUT, IMOUTPUT, IYOUTPUT, and ITOUPUT specifies the time scales on which model generates output.  In all cases, 0 means not to write the output file, and 3 means to write the output file (HDF5 format).  Options 1 (ASCII) and 2 (Binary) are no longer supported.  IFOUTPUT corresponds to the instantaneous state variables(site-averaged).
+|This variable, together with IDOUTPUT, IMOUTPUT, IQOUTPUT, IYOUTPUT, ITOUPUT, and IOOUTPUT, specifies the time scales on which model generates output.  In all cases, 0 means not to write the output file, and 3 means to write the output file (HDF5 format).  Options 1 (ASCII) and 2 (Binary) are no longer supported.  IFOUTPUT corresponds to the fast analysis; the time interval between files is determined by FRQANL.
 |-
 |NL%IDOUTPUT
-|Flag specifying whether to write out daily averages (site-averaged).
+|Daily averages (one file per day).
 |-
 |NL%IMOUTPUT
-|Flag specifying whether to write out monthly averages (site-averaged).
+|Monthly averages (one file per month).
+|-
+|NL%IQOUTPUT
+|Monthly means of the diurnal cycle (one file per month).  The number of points for the diurnal cycle is 86400 / FRQANL.
 |-
 |NL%IYOUTPUT
-|Flag specifying whether to write out yearly averages (site-averaged).
+|Annual averages.
 |-
 |NL%ITOUTPUT
-|Flag specifying whether to write out a specific file with instantaneous fluxes combined in a single file per year (site-averaged). This is used for optimization purposes only.
+|Instantaneous fluxes, mostly polygon-level variables, one file per year.
+|-
+|NL%IOOUTPUT
+|Observation time output. Equivalent to IFOUTPUT, except only at the times specified in OBSTIME_DB.
 |-
 |NL%ISOUTPUT
 |Flag specifying whether history restart files are to be generated.  0 - no file; 1 - save ascii (deprecated); 2 - save RAMS-vfm file (deprecated); 3 - save HDF5.
@@ -239,6 +245,11 @@ For example, in case you don't want any site averages in the output files, set I
 *<b>1</b> — Read in soil textural class from the files set in NL%SOIL_DATABASE.
 *<b>2</b> — Assign either the value set by NL%NSLCON (see below) or define soil texture from NL%SLXSAND and NL%SLXCLAY.
 |-
+|NL%ISLCOLFLG
+|This controls how to initialise soil colour.  This must be a list with NL%N_ED_REGION+NL%N_POI elements.  The first NL%N_ED_REGION elements correspond to each gridded domain (from first to last).  Elements between NL%N_ED_REGION+1 and NL%N_ED_REGION+NL%N_POI correspond to the polygons of interest (from 1 to NL%N_POI).  Options are: 
+*<b>1</b> - Read in soil colour class from the files set in NL%SLCOL_DATABASE.
+*<b>2</b> - Assign either the value set by NL%ISOILCOL (see below). 
+|-
 |NL%NSLCON
 |This specifies the soil textural class when NL%ISOILFLG=2.  Standard soil types are:
 * 1 - Sand
@@ -288,6 +299,9 @@ Values can be fraction, in which case they will be linearly interpolated between
 |NL%SOIL_DATABASE
 |Character string and prefix for the database files that contain soil textural class data.
 |-
+|NL%SLCOL_DATABASE
+|Character string and prefix for the database files that contain soil colour class data.
+|-
 |NL%LU_DATABASE
 |Character string and prefix for the database files that contain land-use change rates data. This is used only when NL%IANTH_DISTURB is set to 1.
 |-
@@ -314,8 +328,9 @@ Values can be fraction, in which case they will be linearly interpolated between
 |-
 |NL%ISOILDEPTHFLG
 |A flag specifying where to obtain soil depth information. 
-* 0 - No soil depth information is read, and the model defines the soil grid exactly according to NL%NZG and NL%SLZ.  
-* 1 - The model will read a soil depth file.  All of a grid cell's soil layers lying below NL%SLZ are treated as bedrock.
+* <b>0</b> - No soil depth information is read, and the model defines the soil grid exactly according to NL%NZG and NL%SLZ.  
+* <b>1</b> - The model will read a soil depth file (ED-1.0 style, ASCII file).  All of a grid cell's soil layers lying below NL%SLZ are treated as bedrock.
+* <b>2</b> - The model will read a soil depth file (ED-2.2 style, HDF5 files + header).  All of a grid cell's soil layers lying below NL%SLZ are treated as bedrock.
 |-
 |NL%ISOILBC
 |Soil boundary condition at lowest soil level. Possible values:
@@ -359,9 +374,9 @@ Values can be fraction, in which case they will be linearly interpolated between
 |NL%IPHYSIOL
 |Determines the functional form that controls how parameters vary with temperature, and how the CO2 compensation point for gross photosynthesis (Gamma*) is found. Options:
 * 0 - <i>(Legacy)</i> Original ED-2.1, we use the "Arrhenius" function as in [[Foley et al. (1996)|https://dx.doi.org/10.1029/96GB02692]] and [[Moorcroft et al. (2001)|https://dx.doi.org/10.1890/0012-9615(2001)071{$[$}0557:AMFSVD{$]$}2.0.CO;2]].  Gamma* is found using the parameters for tau as in [[Foley et al. (1996)|https://dx.doi.org/10.1029/96GB02692]].  This option causes optimal temperature to be quite low, even in the tropics ([[Rogers et al. 2017|https://dx.doi.org/10.1111/nph.14283]]).
-* 1 - <i>(Beta)</i> Similar to case 0, but we use Jmax to determine the RubP-regeneration (aka light) limitation case, account for the triose phosphate utilisation limitation case (C3), and use the Michaelis-Mentel coefficients along with other parameters from [[von Caemmerer (2000)|https://dx.doi.org/10.1006/anbo.2000.1296]].
+* 1 - <i>(Beta)</i> Similar to case 0, but we use Jmax to determine the RubP-regeneration (aka light) limitation case, account for the triose phosphate utilisation limitation case (C3), and use the Michaelis-Mentel coefficients along with other parameters from [[von Caemmerer (2000)|https://dx.doi.org/10.1006/anbo.2000.1296]].  Details of implementation in [[Longo et al. (2020)|https://dx.doi.org/10.1029/2020JG005677]].
 * 2 - <b>(ED-2.2 default)</b> [[Collatz et al. (1991)|https://dx.doi.org/10.1016/0168-1923(91)90002-8]].  We use the power (Q10) equations, with Collatz et al. parameters for compensation point, and the Michaelis-Mentel coefficients.  The correction for high and low temperatures are the same as in [[Moorcroft et al. (2001)|https://dx.doi.org/10.1890/0012-9615(2001)071{$[$}0557:AMFSVD{$]$}2.0.CO;2]].
-* 3 - <i>(Beta)</i> Similar to case 2, but we use Jmax to determine the RubP-regeneration (aka light) limitation case, account for the triose phosphate utilisation limitation case (C3), and use the Michaelis-Mentel coefficients along with other parameters from [[von Caemmerer (2000)|https://dx.doi.org/10.1006/anbo.2000.1296]].
+* 3 - <I>(ED-2.2 alternative)</i> Similar to case 2, but we use Jmax to determine the RubP-regeneration (aka light) limitation case, account for the triose phosphate utilisation limitation case (C3), and use the Michaelis-Mentel coefficients along with other parameters from [[von Caemmerer (2000)|https://dx.doi.org/10.1006/anbo.2000.1296]].  Details of implementation in [[Longo et al. (2020)|https://dx.doi.org/10.1029/2020JG005677]].
 |-
 |NL%IALLOM
 |Which allometry to use. This mostly affects tropical PFTs. Options:
@@ -394,7 +409,10 @@ Differences between old and new schemes:
 * New scheme: plants shed their leaves once a 10-day running average of available water becomes less than a critical value.
 |-
 |NL%RADINT
-|Intercept of the phenology response to radiation. Only used if IPHEN_SCHEME = 3.
+|Only used if NL%IPHEN_SCHEME = 3, this controls how the leaf turnover rate scaling factor (&alpha;) relates to incoming shortwave radiation (Q<sub>SW&darr;</sub>). The meaning depends on NL%ECONOMICS_SCHEME
+* NL%ECONOMICS_SCHEME=0.  &alpha; = NL%RADINT + NL%RADSLP &times; Q<sub>SW&darr;</sub>.
+* NL%ECONOMICS_SCHEME=1.  &alpha; = NL%RADINT &times; Q<sub>SW&darr;</sub><sup>NL%RADSLP</sup>.
+|
 |-
 |NL%RADSLP
 |Slope of the phenology response to radiation. Only used if IPHEN_SCHEME = 3. 
@@ -488,7 +506,30 @@ Demand is always the transpiration rates in case soil moisture is not limiting (
 * 0 - Force FSW = 1 (effectively available water is infinity).  Useful for theoretical simulations only.
 * 1 - <i>(Legacy)</i> Available water is the total soil water above wilting point, integrated across all layers within the rooting zone. This is the ED-1 and ED-2.0 default
 * 2 - <b>(ED-2.2 default)</b> Available water is the soil water at field capacity minus wilting point, scaled by the so-called wilting factor: (psi(k) - (H - z(k)) - psi_wp) / (psi_fc - psi_wp), where psi is the matric potentital at layer k, z is the layer depth, H it the crown height and psi_fc and psi_wp are the matric potentials at wilting point and field capacity
-* 3 - <i>(Beta)</i> Similar to 2, but the water supply directly affects gsw, as opposed to fsw.  This is done by making D0 a function of soil moisture.  Note that this still uses Kw but Kw must be significantly lower, at least for tropical trees (1/15 - 1/10 of the original).
+* 3 - <i>(Beta)</i> Use leaf water potential to modify fsw following [[Powell et al. (2017)|https://dx.doi.org/10.1111/gcb.13731]].  This setting requires NL%PLANT_HYDRO_SCHEME≠0.
+* 4 - <i>(Beta)</i> Use leaf water potential to modify the optimization-based stomatal model following [[Xu et al. (2016)|https://dx.doi.org/10.1111/nph.14009]].  This setting requires NL%PLANT_HYDRO_SCHEME&ne;0 and NL%ISTOMATA_SCHEME=1.  
+* 5 - <i>(Beta)</i> Similar to 2, but the water supply directly affects gsw, as opposed to fsw.  This is done by making D0 a function of soil moisture.  Note that this still uses Kw but Kw must be significantly lower, at least for tropical trees (1/15 - 1/10 of the original).
+|-
+|NL%PLANT_HYDRO_SCHEME
+|Flag to set plant hydraulics
+* 0 - <b>(ED-2.2 default)</b> 
+* 1 - <b>(ED-2.2 alternative)</b> Track plant hydrodynamics.  Model framework from [[Xu et al. (2016)|https://dx.doi.org/10.1111/nph.14009]], using parameters from [[Christoffersen et al. (2016)|https://dx.doi.org/10.5194/gmd-9-4227-2016]].
+* 2 - <i>(Deprecated)</i> Track plant hydrodynamics.  Model framework and parameters from [[Xu et al. (2016)|https://dx.doi.org/10.1111/nph.14009]].
+|-
+|NL%ISTRUCT_GROWTH_SCHEME
+|Flag to define how to perform structural growth:
+* 0 - <b>(ED-2.2 default)</b> Use all storage (non-structural carbon) allocation to growth to increase heartwood.  This option will be eventually deprecated, as it creates problems for drought-deciduous plants and for allometric settings that properly calculate sapwood (e.g., NL%IALLOM = 3).
+* 1 - <b>(ED-2.2 alternative)</b> Correct the fraction of storage allocated to heartwood, so storage has sufficient carbon to increment all living tissues in the upcoming month.  This option will eventually become the default.
+|-
+|NL%ISTEM_RESPIRATION_SCHEME
+|Different methods to calculate respiration from stem metabolism.
+* 0 - <b>(ED-2.2 default)</b> No explicit stem respiration (default by ED2.2 and before)
+* 1 - <i>(Beta)</i> Calculate stem respiration with stem surface area and per area respiration rate, which is a function of temperature and tree size based on measurements on tropical trees by Chambers et al. (2004, <i>Ecol. Appl.</i>). Note that the calculation of surface area uses WAI. So if NL%IBRANCH_THERMO is set to 0, branch surface areas will be ignored.
+|-
+|NL%ISTOMATA_SCHEME
+|Flag to set the stomatal conductance model:
+* 0 - <b>(ED-2.2 default)</b> Leuning (1995, <i>Plant Cell Environ.</i>) model.
+* 1 - <i>(Beta)</i> Katul et al. (2010, <i>Ann. Bot.-London</i> optimisation-based model (see [[Xu et al., 2016|https://dx.doi.org/10.1111/nph.14009]]).
 |-
 |NL%TRAIT_PLASTICITY_SCHEME
 |How plant traits vary with changes in local environment:
@@ -520,6 +561,17 @@ Demand is always the transpiration rates in case soil moisture is not limiting (
 <br>
 <br>
 where <img src="https://latex.codecogs.com/svg.latex?\Large&space;\mu_\textrm{DD}" title="\Large \mu_\textrm{DD}" /> is the density-dependent mortality, <img src="https://latex.codecogs.com/svg.latex?\Large&space;\mathrm{CBR}_{\mathrm{SS}}" title="\Large \mathrm{CBR}_{\mathrm{SS}}" /> is a parameter for the most negative carbon balance considered, and <img src="https://latex.codecogs.com/svg.latex?\Large&space;(m_{0};m_{1};m_{2})" title="\Large (m_{0};m_{1};m_{2})" /> are PFT-dependent parameters that control mortality rates.
+|-
+|NL%CARBON_MORTALITY_SCHEME
+|Flag to define how to calculate negative carbon balance (aka carbon starvation) mortality:
+* 0 - <b>(ED-2.2 default)</b> ED-1 original formulation (Moorcroft et al. 2001, <i>Ecol. Monogr.</i>)
+* 1 - <i>(Deprecated)</i> Trait-dependent exponential model by Camac et al. (2018, <i>PNAS</i>), but using carbon balance instead of growth.
+* 2 - <i>(ED-2.2 alternative)</i> Trait-dependent exponential model by Camac et al. (2018, <i>PNAS</i>), and using actual growth rates.
+|-
+|NL%HYDRAULIC_MORTALITY_SCHEME
+|Flag to define how to calculate hydraulic failure mortality:
+* 0 - <b>(ED-2.2 default)</b> No hydraulic failure mortality.
+* 1 - <i>(Beta)</i> Hydraulic failure mortality based on monthly mean xylem percentage loss of conductance (PLC).
 |-
 |NL%VMFACT_C3
 |Factor multiplying the default Vm0 for C3 plants (<b>ED-2.2 default</b> is 1.0).  This variable will be eventually removed from ED2IN, use [[Model parameters and xml parameter files|XML initialisation]] file to set Vm0 instead.
