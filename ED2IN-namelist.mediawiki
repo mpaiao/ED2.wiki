@@ -274,10 +274,24 @@ For example, in case you don't want any site averages in the output files, set I
 |LEAF-3 and ED-2 soil color classes that the model will use when ISOILFLG is set to 2. Allowed values are 1 to 21. 1 to 20 are soil color class values with 1 being lightest and 20 darkest. Soil type 21 is a special case that uses the albedo method that used to be the default in ED-2.1.  
 |-
 |NL%SLXCLAY
-|If all ISOILFLG are set to 2, then SLXCLAY may be used to compute the soil properties instead of using one the pre-defined classes. If the number given is between 0 and 1, then SLXCLAY is the fraction of clay in the soil. Values outside the range 0-1 means that the user do not want to specify the fraction and use the pre-defined class set by NL%NSLCON.
+|If all ISOILFLG are set to 2, then SLXCLAY may be used to compute the soil properties instead of using one the pre-defined classes. If the number given is between 0 and 1, then SLXCLAY is the volumetric fraction of clay in the soil. Values outside the range 0-1 means that the user do not want to specify the fraction and use the pre-defined class set by NL%NSLCON.
 |-
 |NL%SLXSAND
-|Similar to SLXCLAY, but when defined between 0 and 1 it means the fraction of sand in the soil.
+|Similar to SLXCLAY, but when defined between 0 and 1 it means the volumetric fraction of sand in the soil.
+|-
+|NL%SLSOC
+|If SOIL_HYDRO_SCHEME is set to 2, additional soil properties are needed to characterise the pedotransfer functions, namely SLSOC, SLPH, SLCEC, and SLDBD. These should not be XML parameters because they describe site-specific soil characteristics, and the code will be eventually modified to allow reading these characteristics from HDF5 files (similarly to soil depth, colour, and texture).  
+
+SLSOC is the prescribed mass fraction of soil organic carbon (kg kg<sup>-1</sup>). Eventually SOC effects on soil will be made dynamic and consistent with simulated soil carbon content (and thus eliminating the need for SLSOC).
+|-
+|NL%SLPH
+| See comment above (SLSOC). This is the prescribed soil potential of hydrogen (pH).  If It must between 0 and 14, and only used when SOIL_HYDRO_SCHEME=2.
+|-
+|NL%SLCEC
+| See comment above (SLSOC). This is the prescribed soil cation exchange capacity (mol kg<sup>-1</sup>).  Only used when SOIL_HYDRO_SCHEME=2.
+|-
+|NL%SLDBD
+| See comment above (SLSOC). This is the prescribed dry bulk density (kg m<sup>-3</sup>).  Only used when SOIL_HYDRO_SCHEME=2.
 |-
 |NL%SLZ
 |List of length NL%NZG elements, corresponding to the bottom of each soil layer [metres]. The first element of the list corresponds to the deepest soil layer, and the final element of the list corresponds to the shallowest soil layer.  Values must be negative.  We recommend that the top soil layer 
@@ -332,6 +346,12 @@ Values can be fraction, in which case they will be linearly interpolated between
 * <b>1</b> - The model will read a soil depth file (ED-1.0 style, ASCII file).  All of a grid cell's soil layers lying below NL%SLZ are treated as bedrock.
 * <b>2</b> - The model will read a soil depth file (ED-2.2 style, HDF5 files + header).  All of a grid cell's soil layers lying below NL%SLZ are treated as bedrock.
 |-
+|NL%SOIL_HYDRO_SCHEME
+|Method used to define soil hydraulic properties (pedotransfer function).  The implementation follows [[Marthews et al. (2014)|https://dx.doi.org/10.5194/gmd-7-711-2014]].
+* 0 - (<b>ED-2.2 default</b>) Matric potential and hydraulic conductivity are determined using the [[Campbell (1974)|https://dx.doi.org/10.1097/00010694-197406000-00001]]-[[Mualem (1976)|https://dx.doi.org/10.1029/WR012i003p00513]] approach.  Pedo-transfer function parameters are determined using the [[Cosby et al. (1984)|https://dx.doi.org/10.1029/WR020i006p00682]] equations, which depend only on sand, silt, and clay fractions and are fitted for US soils.
+* 1 - (<i>Beta</i>) Matric potential and hydraulic conductivity are determined using the [[Campbell (1974)|https://dx.doi.org/10.1097/00010694-197406000-00001]]-[[Mualem (1976)|https://dx.doi.org/10.1029/WR012i003p00513]] approach, although not assuming that residual moisture is zero.  Pedo-transfer function parameters are determined using the [[Tomasella and Hodnett (1998)|https://dx.doi.org/10.1097/00010694-199803000-00003]] equations, which depend only on sand, silt, and clay fractions and are fitted for soils in the Brazilian Amazon. 
+* 2 - (<i>Beta</i>) Matric potential and hydraulic conductivity are determined using the [[van Genuchten (1980)|https://dx.doi.org/10.2136/sssaj1980.03615995004400050002x]]-[[Mualem (1976)|https://dx.doi.org/10.1029/WR012i003p00513]] approach. Pedotransfer function parameters are determined using the Hodnett and Tomasella (2002) equations, which depend on sand, silt, and clay fractions, soil organic carbon content (NL%SLCON), pH (NL%SLPH), cation exchange capacity (NL%SLCEC), and dry bulk density (NL%SLDBD).   
+|-
 |NL%ISOILBC
 |Soil boundary condition at lowest soil level. Possible values:
 * 0 - Flat bedrock. Flux from the bottom of the bottommost layer is zero.
@@ -345,12 +365,12 @@ Values can be fraction, in which case they will be linearly interpolated between
 |NL%IVEGT_DYNAMICS
 | Vegetation dynamics scheme.  Possible values:
 * 0 -  No vegetation dynamics, the initial state will be preserved for all vegetation properties (except leaf phenology) and soil carbon, even though the model will compute the potential values.  This option is useful for theoretical simulations only.
-* 1 -  Normal ED vegetation dynamics (Moorcroft et al 2001). The normal option for almost any simulation.
+* 1 -  Normal ED vegetation dynamics ([[Moorcroft et al 2001|https://dx.doi.org/10.1890/0012-9615(2001)071[0557:AMFSVD]2.0.CO;2]]). The normal option for almost any simulation.
 |-
 |NL%IBIGLEAF
 | Whether to run the model as a "big leaf" model.
-* 0 -  No, use the standard size- and age-structure (Moorcroft et al. 2001, <i>Ecol. Monogr.</i>).  This is the recommended method for most applications.
-* 1 - <i>Big-leaf</i> ED (Levine et al. 2016, <i>PNAS</i>):  this will have no horizontal or vertical heterogeneities; 1 patch per PFT and 1 cohort per patch; no vertical growth, recruits will 'appear' instantaneously at maximum height. In case you set NL%IBIGLEAF=1, you MUST turn off the crown model (NL%CROWN_MOD = 0).
+* 0 -  No, use the standard size- and age-structure ([[Moorcroft et al 2001|https://dx.doi.org/10.1890/0012-9615(2001)071[0557:AMFSVD]2.0.CO;2]]).  This is the recommended method for most applications.
+* 1 - <i>Big-leaf</i> ED ([[Levine et al. 2016|https://dx.doi.org/10.1073/pnas.1511344112]]):  this will have no horizontal or vertical heterogeneities; 1 patch per PFT and 1 cohort per patch; no vertical growth, recruits will 'appear' instantaneously at maximum height. In case you set NL%IBIGLEAF=1, you MUST turn off the crown model (NL%CROWN_MOD = 0).
 |-
 |NL%INTEGRATION_SCHEME
 |This determines how the fast time step is integrated.
