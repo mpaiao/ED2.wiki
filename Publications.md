@@ -5,7 +5,6 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 ***
 
-
 ## 2021
 
 **Meunier F, Verbeeck H, Cowdery EM, Schnitzer SA, Smith Martin CM, Powers J, Xu X, Slot M, De Deurwaerder H, Detto M _et al._ 2021.** Unraveling the relative role of light and water competition between lianas and trees in tropical forests: a vegetation model analysis. _J. Ecol._ **109**: 519–540. doi:[10.1111/1365-2745.13540](https://dx.doi.org/10.1111/1365-2745.13540).
@@ -16,9 +15,10 @@ See also the publication group on [Mendeley](http://www.mendeley.com/groups/1078
 
 **Paul-Limoges E, Wolf S, Schneider FD, Longo M, Moorcroft PR, Gharun M , Damm A. 2020.** Partitioning evapotranspiration with concurrent eddy covariance measurements in a mixed forest. _Agric. For. Meteorol._ **280**: 107786. doi:[10.1016/j.agrformet.2019.107786](https://dx.doi.org/10.1016/j.agrformet.2019.107786).
 
-**Shiklomanov AN, Cowdery EM, Bahn M, Byun C, Jansen S, Kramer K, Minden V, Niinemets Ü, Onoda Y, Soudzilovskaia NA _et al._ 2020.** Does the leaf economic spectrum hold within plant functional types? a Bayesian multivariate trait meta-analysis. _Ecol. Appl._ **30**: e02064. doi:[10.1002/eap.2064](https://dx.doi.org/10.1002/eap.2064).
-
 **Shiklomanov AN, Bond-Lamberty B, Atkins JW , Gough CM. 2020.** Structure and parameter uncertainty in centennial projections of forest community structure and carbon cycling. _Glob. Change Biol._ **26**: 6080–6096. doi:[10.1111/gcb.15164](https://dx.doi.org/10.1111/gcb.15164).
+
+**Shiklomanov AN, Dietze MC, Fer I, Viskari T, Serbin, SP. 2020.** Cutting out the middleman: Calibrating and validating a dynamic vegetation model (ED2-PROSPECT5) using remotely sensed surface reflectance. _Geoscientific Model Development Discussions_: 1–35. doi:[10.5194/gmd-2020-324](https://doi.org/10.5194/gmd-2020-324).
+
 
 ## 2019
 
